@@ -1,0 +1,3 @@
+Cutoff,Elasticity,Conley s.e.,Conley 95% CI,City-clustered s.e.,City-clustered 95% CI
+200 km,0.727,0.094,"[0.542, 0.912]",0.110,"[0.509, 0.946]"
+300 km,0.727,0.095,"[0.541, 0.914]",0.110,"[0.509, 0.946]"

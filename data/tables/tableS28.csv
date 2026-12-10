@@ -1,0 +1,5 @@
+Outcome,Weights,Cities,Isolates,Used,I,E[I],z,Pseudo-p
+"Change in log intensity, 2022–2023",200 km inverse distance,93,11,82,0.050,-0.012,0.65,0.457
+"Change in log intensity, 2022–2023",Nearest five,93,0,93,0.047,-0.011,0.99,0.293
+Full-period shrunken city slope,200 km inverse distance,70,9,61,0.124,-0.017,1.17,0.235
+Full-period shrunken city slope,Nearest five,70,0,70,0.010,-0.014,0.36,0.733

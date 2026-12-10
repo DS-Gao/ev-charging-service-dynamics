@@ -1,0 +1,5 @@
+Model,Weights,Own elasticity,Neighbour coefficient,Same-sample baseline,Obs. / cities
+Annual,200 km inverse distance,"0.742 [0.516, 0.969]","-0.052 [-0.182, 0.078]","0.746 [0.531, 0.962]",403 / 98
+Annual,Nearest five,"0.716 [0.497, 0.935]","-0.018 [-0.149, 0.113]","0.727 [0.509, 0.946]",445 / 104
+"Quarterly, static",200 km inverse distance,"0.763 [0.513, 1.012]","-0.048 [-0.143, 0.048]","0.765 [0.517, 1.013]",1426 / 107
+"Quarterly, static",Nearest five,"0.737 [0.499, 0.976]","-0.002 [-0.110, 0.106]","0.739 [0.498, 0.980]",1542 / 111

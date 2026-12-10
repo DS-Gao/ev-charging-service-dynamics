@@ -1,0 +1,4 @@
+Version,Event cities,Clusters,Event quarter,Fourth quarter,Fourth minus event
+Main,36,62,"0.038 [-0.300, 0.377]","0.231 [-0.255, 0.716]","0.192 [-0.200, 0.584]"
+Excluding 2022 events,21,42,"0.080 [-0.338, 0.498]","0.310 [-0.433, 1.053]","0.230 [-0.408, 0.868]"
+Stacks with at least five controls,28,58,"0.027 [-0.316, 0.370]","0.290 [-0.160, 0.740]","0.263 [-0.114, 0.640]"

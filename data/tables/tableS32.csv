@@ -1,0 +1,10 @@
+Version,Outcome,t-4,t-3,t-2,"F (3, clusters-1)",p
+Main,Log activity,-0.878,-0.594,-0.223,3.82,0.014
+Main,Log facilities,-0.307,-0.222,-0.130,5.88,0.001
+Main,Log intensity,-0.571,-0.371,-0.094,1.63,0.191
+Excluding 2022 events,Log activity,-1.008,-0.784,-0.241,3.35,0.028
+Excluding 2022 events,Log facilities,-0.344,-0.277,-0.180,6.57,<0.001
+Excluding 2022 events,Log intensity,-0.664,-0.506,-0.061,1.49,0.231
+Stacks with at least five controls,Log activity,-0.716,-0.443,-0.213,2.50,0.069
+Stacks with at least five controls,Log facilities,-0.258,-0.176,-0.118,3.05,0.036
+Stacks with at least five controls,Log intensity,-0.458,-0.267,-0.096,0.98,0.410

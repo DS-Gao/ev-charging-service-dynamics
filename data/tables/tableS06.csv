@@ -1,0 +1,9 @@
+Window,Component,Mean,Median,"P25, P75",Cities: fall / no change / rise
+2019–2023,"Δln p, share of weeks with activity",0.20,0.00,"0.00, 0.00",0 / 27 / 9
+(36 cities),"Δln q^+, activity per active week",0.75,0.56,"0.11, 0.96",8 / 0 / 28
+(36 cities),"Δln N, facilities",1.54,1.32,"0.85, 2.06",0 / 0 / 36
+(36 cities),"Δln I, intensity",-0.59,-0.59,"-1.19, -0.24",30 / 0 / 6
+2022–2023,"Δln p, share of weeks with activity",0.20,0.00,"0.00, 0.04",11 / 54 / 28
+(93 cities),"Δln q^+, activity per active week",0.60,0.30,"0.00, 1.06",24 / 0 / 69
+(93 cities),"Δln N, facilities",0.63,0.47,"0.24, 0.81",0 / 2 / 91
+(93 cities),"Δln I, intensity",0.17,-0.08,"-0.49, 0.41",54 / 0 / 39

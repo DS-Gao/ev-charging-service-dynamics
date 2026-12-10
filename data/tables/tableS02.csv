@@ -1,0 +1,19 @@
+Section,Variable,Definition,Unit
+Charging measures (city-year or city-quarter),"Compatible weeks, W",Weeks with a valid date and a positive facility indicator,weeks
+Charging measures (city-year or city-quarter),"Activity total, Q","Sum of recorded activity over compatible weeks, recorded zeros retained",source units
+Charging measures (city-year or city-quarter),"Facility total, E",Sum of the cumulative facility indicator over compatible weeks,source units
+Charging measures (city-year or city-quarter),"Activity, A","Q/W, mean weekly recorded activity",units per week
+Charging measures (city-year or city-quarter),"Facilities, N","E/W, mean cumulative facility indicator",facility units
+Charging measures (city-year or city-quarter),"Intensity, I","Q/E=A/N, activity per facility-week",units per facility-week
+Charging measures (city-year or city-quarter),Network intensity,Σ_iA_i/Σ_iN_i over a fixed set of cities,as I
+Charging measures (city-year or city-quarter),Recorded activity state,"++, 0+, +0, 00: sign of Q at the two endpoints of a window",categorical
+Charging measures (city-year or city-quarter),Recent-installation share,Facilities registered in the previous 52 weeks divided by the cumulative indicator at the end of the period,share
+"Weather (city-year, with quarterly counterparts in Section S6)","HDD18, CDD24","Σ_dmax(18-T_d,0) and Σ_dmax(T_d-24,0) over complete years, with T_d the daily mean temperature",degree-days
+"Weather (city-year, with quarterly counterparts in Section S6)",Mean temperature,"Annual mean of daily temperature, at least 95% of days observed",° C
+"Weather (city-year, with quarterly counterparts in Section S6)",Precipitation,"Annual sum of daily precipitation, complete years only",mm per year
+"Weather (city-year, with quarterly counterparts in Section S6)",Wind speed,"Annual mean of daily 10-m wind speed, at least 95% of days",m s⁻¹
+"Weather (city-year, with quarterly counterparts in Section S6)",Relative humidity,"Annual mean of daily 2-m relative humidity, at least 95% of days",%
+Policy (city-year),"R_i,t-1",1 if a dated information/supervision responsibility is in force by the end of the previous year,0/1
+Policy (city-year),"S_i,t-1",1 if a dated operating-service responsibility is in force by the end of the previous year,0/1
+Policy (city-year),"B_i,t-1",Number of construction-support documents assigned to the previous year (not a cumulative stock),documents
+Policy (city-year),Pandemic-response index,"Provincial average stringency index averaged over the city's compatible weeks, zero before 2020, entered per 10 points",index (0–100)

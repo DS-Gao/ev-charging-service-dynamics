@@ -1,0 +1,13 @@
+Section,Effects,c_0^(L),c_L^(L) [95% CI],p (=1),c_L^(L)-c_0^(L) [95% CI],Obs. / cities
+"Three lags (L=3), original series",City + quarter (baseline),0.682,"0.737 [0.497, 0.977]",0.032,"0.055 [-0.097, 0.208]","1,542 / 111"
+"Three lags (L=3), original series",City + quarter + quarterly weather,0.672,"0.738 [0.498, 0.977]",0.032,"0.065 [-0.098, 0.229]","1,542 / 111"
+"Three lags (L=3), original series",City + region-by-quarter,0.681,"0.723 [0.465, 0.982]",0.036,"0.043 [-0.100, 0.186]","1,539 / 111"
+"Three lags (L=3), original series",City + quarter + province trends,0.676,"0.792 [0.582, 1.003]",0.053,"0.116 [-0.027, 0.259]","1,542 / 111"
+"Three lags (L=3), original series",City + province-by-quarter,0.579,"0.865 [0.570, 1.159]",0.364,"0.286 [0.114, 0.457]","1,294 / 101"
+"Three lags (L=3), original series","City + quarter, same city-quarters as above",0.728,"0.793 [0.528, 1.057]",0.124,"0.065 [-0.140, 0.270]","1,294 / 101"
+"Eight lags (L=8), original series",City + quarter (baseline),0.533,"0.589 [0.297, 0.882]",0.007,"0.057 [-0.142, 0.256]",951 / 80
+"Eight lags (L=8), original series",City + quarter + quarterly weather,0.527,"0.590 [0.299, 0.880]",0.006,"0.062 [-0.161, 0.286]",951 / 80
+"Eight lags (L=8), original series",City + province-by-quarter,0.448,"0.756 [0.417, 1.096]",0.157,"0.309 [0.064, 0.554]",750 / 70
+"Eight lags (L=8), original series","City + quarter, same city-quarters as above",0.575,"0.635 [0.311, 0.959]",0.028,"0.060 [-0.150, 0.270]",750 / 70
+"Three lags, series A",City + quarter,0.712,"0.730 [0.490, 0.969]",0.027,"0.018 [-0.124, 0.160]","1,498 / 109"
+"Three lags, series A",City + province-by-quarter,0.567,"0.847 [0.546, 1.148]",0.316,"0.281 [0.110, 0.451]","1,248 / 98"

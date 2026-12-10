@@ -1,0 +1,12 @@
+Effects,Positive activity / Elasticity [95% CI],Positive activity / p (=1),Positive activity / Obs. / cities,Including coded zeros / Elasticity [95% CI],Including coded zeros / p (=1),Including coded zeros / Obs. / cities
+City + year (baseline),"0.727 [0.509, 0.946]",0.015,445 / 104,"0.741 [0.528, 0.955]",0.018,523 / 112
+City + year + pandemic index,"0.737 [0.517, 0.957]",0.019,445 / 104,"0.751 [0.537, 0.965]",0.023,523 / 112
+City + region-by-year,"0.723 [0.477, 0.969]",0.028,444 / 104,"0.738 [0.500, 0.976]",0.031,522 / 112
+City + year + province trends,"0.794 [0.577, 1.010]",0.062,443 / 103,n.i.,,521 / 111
+City + year + city trends,"0.673 [0.417, 0.930]",0.013,391 / 77,n.i.,,499 / 100
+City + province-by-year,"0.859 [0.618, 1.099]",0.246,380 / 94,"0.876 [0.649, 1.103]",0.280,453 / 102
+"City + year, same city-years as above","0.773 [0.555, 0.990]",0.041,380 / 94,"0.790 [0.580, 1.000]",0.050,453 / 102
+City + province-by-year + city trends,"0.791 [0.359, 1.223]",0.338,318 / 66,n.i.,,431 / 91
+"City + year, same city-years as above","0.765 [0.547, 0.982]",0.035,318 / 66,"0.791 [0.582, 1.000]",0.050,431 / 91
+Series A: city + year,"0.729 [0.512, 0.945]",0.015,445 / 104,"0.743 [0.533, 0.954]",0.018,509 / 110
+Series A: city + province-by-year,"0.854 [0.618, 1.090]",0.221,380 / 94,"0.871 [0.647, 1.095]",0.255,437 / 99

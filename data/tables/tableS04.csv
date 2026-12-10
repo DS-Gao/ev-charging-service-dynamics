@@ -1,0 +1,13 @@
+Section,Week,Cities with an increment,Cities first observed,Facility increment,Multiple of median week,Year,Flagged city-weeks,All increments,Flagged,Share (%),Batch weeks,Other flagged
+Panel A: Network-wide batch registration weeks,2021-11-14,113,70,"1,352",19,,,,,,,
+Panel A: Network-wide batch registration weeks,2022-03-13,98,32,993,14,,,,,,,
+Panel A: Network-wide batch registration weeks,2023-02-12,186,40,"4,651",66,,,,,,,
+Panel B: Flagged abnormal increments by year,,,,,,All years,464,"52,413","18,358",35.0,"6,996","11,362"
+Panel B: Flagged abnormal increments by year,,,,,,2016,10,"2,689","1,462",54.4,0,"1,462"
+Panel B: Flagged abnormal increments by year,,,,,,2017,2,"2,610",229,8.8,0,229
+Panel B: Flagged abnormal increments by year,,,,,,2018,4,"2,797",248,8.9,0,248
+Panel B: Flagged abnormal increments by year,,,,,,2019,7,"3,447",724,21.0,0,724
+Panel B: Flagged abnormal increments by year,,,,,,2020,11,"5,305","2,123",40.0,0,"2,123"
+Panel B: Flagged abnormal increments by year,,,,,,2021,121,"8,583","3,641",42.4,"1,352","2,289"
+Panel B: Flagged abnormal increments by year,,,,,,2022,113,"11,593","3,991",34.4,993,"2,998"
+Panel B: Flagged abnormal increments by year,,,,,,2023,196,"15,389","5,940",38.6,"4,651","1,289"

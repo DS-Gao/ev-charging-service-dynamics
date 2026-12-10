@@ -1,0 +1,17 @@
+Sample,Rows / cities,Period / unit,Use
+City registry,"2,672 / 334",2016–2023 city-year,"Spatial frame, including city-years without charging records"
+Facility-observable city-years,890 / 293,2016–2023 city-year,Distributions of facilities and observed weeks
+Positive-activity city-years,464 / 123,2016–2023 city-year,Distributions of activity and intensity
+2019–2023 cohort,180 / 36,2019–2023 city-year,"Five-year comparison and recorded-week components, positive activity in every year"
+Cities in both 2020–2021 and 2022–2023,208 / 52,2020–2023 city-year in two endpoint pairs,City contributions with fixed membership
+Local policy corpus,601 / 176,2016–2023 documents,Locally applicable policy documents
+Documents with retained clauses,207 / 88,2016–2023 documents (466 clauses),Coding of the four functions
+"Annual PPML, positive activity",445 / 104,2016–2023 city-year,"Facility–activity elasticity, city types and spatial lag"
+"Annual PPML, including coded zeros",523 / 112,2016–2023 city-year,Facility–activity elasticity
+Annual policy models,325 / 94,2016–2022 city-year,"Associations with R and S, with and without the pandemic-response index"
+"Quarterly PPML, three lags","1,542 / 111",2017–2023 city-quarter,Facility–activity elasticity by quarter
+"Quarterly PPML, 2017–2022","1,090 / 94",2017–2022 city-quarter,With and without the pandemic-response index
+Conversion risk set,"1,409 / 292",2016–2023 city and 13-week band,Time from facility entry to first recorded activity
+City-level elasticities,"1,366 / 70",2017–2023 city-quarter,Shrunken city elasticities and their reliability
+Cities with activity in 2022 and 2023,186 / 93,2022–2023 city-year,"Coverage and scale, decomposition and spatial dependence"
+Stacked event study,"4,878 / 36 stacks",2016–2023 city-quarter,Catch-up after a large facility jump

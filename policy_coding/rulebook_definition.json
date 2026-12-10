@@ -1,0 +1,369 @@
+{
+  "rule_set_id": "policy_rule_set_1",
+  "schema_version": "1.0",
+  "purpose": "Screen reader-owned charging-policy clauses for candidate R/S signals, or project reader-supplied adjudicated attributes to four non-exclusive function labels.",
+  "publication_boundary": [
+    "Candidate screening is a lexical and metadata-based initial screen. Its R and S signals are candidates requiring contextual adjudication, not final published labels.",
+    "Final projection accepts only reader-supplied adjudicated attributes, numeric conditions, and document metadata. It does not recreate contextual or manual decisions from raw text.",
+    "A released clause-label table, where supplied, remains the canonical published label source. Local runner output must not overwrite it.",
+    "The runner writes identifiers, metadata, labels, and status only. It never copies clause text, context, source paths, or other local text into its output."
+  ],
+  "candidate_screen": {
+    "mode": "candidate",
+    "description": "Candidate R/S screen for reader-owned local clause text and document metadata.",
+    "required_columns": [
+      "clause_id",
+      "gid",
+      "city_key",
+      "later_year",
+      "scope_eligible",
+      "timing_eligible",
+      "clause_text"
+    ],
+    "optional_columns": [
+      "context",
+      "termination_history",
+      "source_text_file"
+    ],
+    "release_window": {
+      "start_year": 2016,
+      "end_year": 2023
+    },
+    "output_columns": [
+      "clause_id",
+      "gid",
+      "city_key",
+      "later_year",
+      "candidate_R",
+      "candidate_S",
+      "candidate_requirement_type",
+      "candidate_action_tokens",
+      "candidate_exclusion_flags",
+      "context_available",
+      "candidate_scope_status",
+      "candidate_status"
+    ],
+    "statuses": {
+      "requires_contextual_adjudication": "candidate_requires_contextual_adjudication",
+      "requires_contextual_adjudication_missing_context": "candidate_requires_contextual_adjudication_missing_context",
+      "outside_scope": "candidate_outside_adjudicated_release_scope",
+      "no_signal": "candidate_no_R_or_S_signal"
+    },
+    "patterns": {
+      "facility": [
+        "充电设施",
+        "充换电设施",
+        "充电桩",
+        "充电站",
+        "换电站",
+        "充电网络",
+        "充电服务",
+        "运营场站",
+        "运营企业",
+        "运营单位",
+        "充换电场站",
+        "充电基础设施"
+      ],
+      "grid": [
+        "电网",
+        "配电",
+        "供电公司",
+        "接电",
+        "接网",
+        "负荷接入",
+        "输配电"
+      ],
+      "vehicle": [
+        "车辆监控",
+        "监控车辆",
+        "车辆运行",
+        "新能源汽车运行",
+        "汽车生产",
+        "整车",
+        "公交GPS",
+        "视频监控"
+      ],
+      "manufacturing": [
+        "制造",
+        "生产线",
+        "生产企业",
+        "装备",
+        "产品",
+        "研发",
+        "加氢",
+        "氢能",
+        "燃料电池"
+      ],
+      "administrative": [
+        "申请材料",
+        "申报材料",
+        "材料清单",
+        "备案证明",
+        "证明材料",
+        "证明.{0,100}(资料|材料)",
+        "申请报告",
+        "申报表",
+        "汇总表",
+        "明细表",
+        "登记注册",
+        "注册资金",
+        "营业执照",
+        "审计报告",
+        "数据采集协议",
+        "购置发票",
+        "验收证明"
+      ],
+      "encouragement": [
+        "鼓励",
+        "倡导",
+        "引导",
+        "支持",
+        "积极",
+        "研究",
+        "探索",
+        "试点",
+        "谋划",
+        "推动",
+        "促进",
+        "加快",
+        "逐步",
+        "力争",
+        "可以",
+        "适当",
+        "优先"
+      ],
+      "modal": [
+        "应当",
+        "必须",
+        "须",
+        "(?<![应用适相响])应(?=当|由|对|负责|保障|确保|及时|建立|具备|按照|满足|提供|开放|进行|承担|配备|采取|做好|加强|开展|符合|接入|纳入|维护|维修|修复|保证|保持)",
+        "负责",
+        "承担",
+        "具备",
+        "保证",
+        "确保",
+        "保持",
+        "不得",
+        "不予补助",
+        "取消.*资格",
+        "追缴",
+        "(?<!需)需(?=由|对|负责|保障|确保|及时|建立|具备|按照|提供|开放|进行|承担|配备|采取|做好|加强|开展|符合|接入|纳入|维护|维修|修复|保证|保持)",
+        "及时",
+        "定期",
+        "按时",
+        "限期",
+        "明确",
+        "建立并运行"
+      ],
+      "r_government_scope": "(?:充电设施|充换电设施|充电站|充电桩|充电网络|运营管理).{0,24}(平台|监控系统|监管平台|信息平台|数据系统)|(?:平台|监控系统|监管平台|信息平台|数据系统).{0,24}(充电设施|充换电设施|充电站|充电桩|充电网络)",
+      "r_government_action": "建设|建立|推进|负责|加快|纳入|接入|实现|形成|维护|运行|采集|监测|管理|推送|上传|报送",
+      "s_condition": "补助|补贴|资格|认定|申报|申请|条件|享受|不予|不得申请|取消",
+      "s_hard_condition": "要求|须|必须|应当|(?<![应用适相响])应(?=当|由|对|负责|保障|确保|及时|建立|具备|按照|满足|提供|开放|进行|承担|配备|采取|做好|加强|开展|符合|接入|纳入|维护|维修|修复|保证|保持)|具备|符合|达到|不低于|不得|不予|取消|条件|资格|正常运营|正常运行|稳定运营|连续稳定运营|在线率|可用率|对外开放|对社会开放|提供公共充电服务",
+      "negative_condition": "不予补助|不得申请.*(补贴|补助)|取消.*资格|低于.*在线率|闲置.*不予",
+      "public_access": "对外开放|对社会开放|向社会公众开放|提供公共充电服务|提供.{0,12}(开放|公共|社会).{0,8}充电服务|面向社会.{0,12}提供.{0,8}充电服务",
+      "hard_service": "运行维护|运维|维护|维修|检修|保养|修复|抢修|故障|离线桩|僵尸桩|应急保障|应急能力|应急救援|应急处置|在线率|可用率|完好率|正常运行|正常运营|稳定运营|连续稳定运营|对外开放|对社会开放|向社会公众开放|提供公共充电服务|提供.{0,12}(公共|开放|充电).{0,8}服务|专职运行维护人员|运维管理力量|规范服务流程|服务保障",
+      "private_use": "自用|私用|个人|居民家庭|住宅",
+      "generic_service": "服务水平|服务能力|运营管理|安全管理|考核评价|管理工作|服务标准|运营补贴|运营补助"
+    },
+    "actions": {
+      "R": [
+        {
+          "token": "state_monitoring",
+          "pattern": "实时监控|实时监测|状态.{0,8}监控|运行.{0,8}监控"
+        },
+        {
+          "token": "data_reporting",
+          "pattern": "数据.{0,16}(上传|报送|共享|互联|采集|监测|推送)|(上传|报送|共享|互联|采集|推送).{0,12}(数据|信息)"
+        },
+        {
+          "token": "platform_connection",
+          "pattern": "接入.{0,16}(平台|系统|网络)|纳入.{0,16}(平台|系统|监管|监控)"
+        },
+        {
+          "token": "information_interoperability",
+          "pattern": "信息互联互通|信息共享|数据共享|互联互通"
+        },
+        {
+          "token": "platform_connection",
+          "pattern": "建设.{0,24}(信息|数据|监管|监测|服务)?平台|建立.{0,18}(统计|报告|报送|监测).{0,10}(制度|机制|系统)"
+        },
+        {
+          "token": "data_collection_or_sharing",
+          "pattern": "具备.{0,18}监控平台|数据持续推送"
+        }
+      ],
+      "S": [
+        {
+          "token": "maintenance_operations",
+          "pattern": "运行维护|运维|维护|维修|检修|保养"
+        },
+        {
+          "token": "fault_repair_response",
+          "pattern": "修复|抢修|故障|离线桩|僵尸桩|问题隐患|隐患.{0,8}整改"
+        },
+        {
+          "token": "emergency_continuity",
+          "pattern": "应急保障|应急能力|应急救援|应急处置|事故应急|现场应急"
+        },
+        {
+          "token": "availability_or_normal_operation",
+          "pattern": "在线率|可用率|完好率|正常运行|正常运营|稳定运营|持续运营|安全正常运行|持续服务|连续服务"
+        },
+        {
+          "token": "public_service_access",
+          "pattern": "对外开放(?!的)|对外开放.{0,8}(提供|经营|服务)|向社会公众开放|提供公共充电服务|对社会开放|提供.{0,12}(公共|开放|充电).{0,8}服务"
+        },
+        {
+          "token": "service_qualification",
+          "pattern": "专职运行维护人员|运维管理力量|规范服务流程|服务保障"
+        }
+      ]
+    }
+  },
+  "adjudicated_projection": {
+    "mode": "project",
+    "description": "Deterministic four-function projection from reader-supplied, contextually adjudicated attributes and numeric conditions.",
+    "required_document_columns": [
+      "gid",
+      "city_key",
+      "scope_eligible",
+      "later_year"
+    ],
+    "required_attribute_columns": [
+      "gid",
+      "clause_id",
+      "city_key",
+      "later_year",
+      "R",
+      "S",
+      "attribute_record_status",
+      "subfunction",
+      "action",
+      "eligibility_condition"
+    ],
+    "required_numeric_condition_columns": [
+      "gid",
+      "clause_id",
+      "city_key",
+      "later_year",
+      "metric"
+    ],
+    "optional_attribute_columns_for_text_fallback": [
+      "quote",
+      "constraint_form",
+      "provision_form"
+    ],
+    "release_window": {
+      "start_year": 2016,
+      "end_year": 2023
+    },
+    "retained_attribute_status": "retained_requirement",
+    "token_separator_pattern": "[;；,，]",
+    "function_labels": {
+      "information_supervision": {
+        "requires": {
+          "R": true
+        },
+        "tokens": [
+          "platform_connection",
+          "data_reporting",
+          "information_interoperability",
+          "state_monitoring",
+          "data_collection_or_sharing"
+        ]
+      },
+      "operation_maintenance": {
+        "requires": {
+          "S": true
+        },
+        "tokens": [
+          "maintenance_operations",
+          "fault_repair_response",
+          "availability_or_normal_operation",
+          "emergency_continuity"
+        ]
+      },
+      "continuous_operation_payment": {
+        "numeric_metrics": [
+          "minimum_operation_duration",
+          "payment_eligibility_wait",
+          "site_operation_duration_condition",
+          "operation_history_eligibility"
+        ],
+        "text_fallback_terms": [
+          "运营期限",
+          "运行期限",
+          "服务期限",
+          "运营年限",
+          "运行年限",
+          "服务年限",
+          "最低运营",
+          "连续稳定运营",
+          "持续稳定运营",
+          "持续运营",
+          "连续运营",
+          "稳定运营条件",
+          "正常运行一年后",
+          "正常运行满一年",
+          "运营经历",
+          "投入运行后具备",
+          "连续使用",
+          "拨付",
+          "补贴资金",
+          "补助资金",
+          "支付条件",
+          "支付等待",
+          "等待支付",
+          "全额支付",
+          "全额拨付",
+          "退还补贴",
+          "退还资金",
+          "退出",
+          "违约",
+          "payment eligibility"
+        ],
+        "text_fallback_regex": "(?:连续|持续|稳定|正常).{0,8}(?:运营|运行|服务|使用).{0,12}(?:\\d+|[一二三四五六七八九十百]+).{0,3}(?:年|个月)"
+      },
+      "measurable_subsidy": {
+        "numeric_metrics": [
+          "online_rate",
+          "charge_amount_threshold",
+          "subsidy_amount",
+          "power_threshold",
+          "share_threshold",
+          "facility_count_threshold"
+        ],
+        "requires_eligibility_condition_for_text_fallback": true,
+        "text_fallback_terms": [
+          "补贴",
+          "补助",
+          "在线率",
+          "充电量",
+          "考核",
+          "达标",
+          "门槛",
+          "功率",
+          "数量不少于",
+          "不低于",
+          "不得申请",
+          "subsidy",
+          "online rate"
+        ]
+      }
+    },
+    "output_columns": [
+      "clause_id",
+      "gid",
+      "city_key",
+      "later_year",
+      "R",
+      "S",
+      "information_supervision",
+      "operation_maintenance",
+      "continuous_operation_payment",
+      "measurable_subsidy",
+      "projection_status"
+    ],
+    "projection_status": "projected_from_reader_supplied_adjudicated_attributes"
+  }
+}

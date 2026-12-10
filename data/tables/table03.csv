@@ -1,0 +1,28 @@
+Section,Specification,Elasticity [95% CI],p (=1),Obs. / cities
+"Panel A: Annual models, original facility series (PPML unless stated)",Positive activity,"0.727 [0.509, 0.946]",0.015,445 / 104
+"Panel A: Annual models, original facility series (PPML unless stated)",Including coded zeros,"0.741 [0.528, 0.955]",0.018,523 / 112
+"Panel A: Annual models, original facility series (PPML unless stated)","Positive, + recent-installation share","0.725 [0.491, 0.959]",0.022,432 / 104
+"Panel A: Annual models, original facility series (PPML unless stated)","Positive, excluding 2022","0.777 [0.528, 1.025]",0.077,326 / 82
+"Panel A: Annual models, original facility series (PPML unless stated)","Including zeros, excluding 2022","0.790 [0.547, 1.032]",0.088,397 / 99
+"Panel A: Annual models, original facility series (PPML unless stated)","Log-OLS, positive activity","1.289 [0.783, 1.796]",0.260,445 / 104
+"Panel B: Quarterly distributed-lag PPML, endpoint c_L^(L), original series",Three lags (L=3),"0.737 [0.497, 0.977]",0.032,"1,542 / 111"
+"Panel B: Quarterly distributed-lag PPML, endpoint c_L^(L), original series","Three lags, + recent-installation share","0.740 [0.495, 0.984]",0.037,"1,542 / 111"
+"Panel B: Quarterly distributed-lag PPML, endpoint c_L^(L), original series","Three lags, 2017–2022","0.694 [0.472, 0.916]",0.009,"1,090 / 94"
+"Panel B: Quarterly distributed-lag PPML, endpoint c_L^(L), original series","Three lags, 2017–2022, + pandemic-response index","0.687 [0.462, 0.911]",0.008,"1,090 / 94"
+"Panel B: Quarterly distributed-lag PPML, endpoint c_L^(L), original series",Six lags (L=6),"0.679 [0.403, 0.956]",0.023,"1,165 / 99"
+"Panel B: Quarterly distributed-lag PPML, endpoint c_L^(L), original series",Eight lags (L=8),"0.589 [0.297, 0.882]",0.007,951 / 80
+"Panel C: Alternative facility series (annual positive PPML, quarterly L=3)","A: batch-registration increments removed, annual","0.729 [0.512, 0.945]",0.015,445 / 104
+"Panel C: Alternative facility series (annual positive PPML, quarterly L=3)","A: batch-registration increments removed, quarterly","0.730 [0.490, 0.969]",0.027,"1,498 / 109"
+"Panel C: Alternative facility series (annual positive PPML, quarterly L=3)","B: all flagged increments removed, annual","0.628 [0.266, 0.991]",0.044,434 / 101
+"Panel C: Alternative facility series (annual positive PPML, quarterly L=3)","B: all flagged increments removed, quarterly","0.642 [0.270, 1.014]",0.059,"1,470 / 106"
+"Panel C: Alternative facility series (annual positive PPML, quarterly L=3)","5% annual retirement, annual","0.700 [0.490, 0.910]",0.005,445 / 104
+"Panel C: Alternative facility series (annual positive PPML, quarterly L=3)","5% annual retirement, quarterly","0.705 [0.475, 0.934]",0.012,"1,542 / 111"
+"Panel C: Alternative facility series (annual positive PPML, quarterly L=3)","10% annual retirement, annual","0.671 [0.470, 0.872]",0.002,445 / 104
+"Panel C: Alternative facility series (annual positive PPML, quarterly L=3)","10% annual retirement, quarterly","0.674 [0.455, 0.893]",0.004,"1,542 / 111"
+"Panel D: Province-level and regional checks (positive annual PPML, quarterly c_L^(L)), original series",Region-by-year effects,"0.723 [0.477, 0.969]",0.028,444 / 104
+"Panel D: Province-level and regional checks (positive annual PPML, quarterly c_L^(L)), original series",City-specific linear trends,"0.673 [0.417, 0.930]",0.013,391 / 77
+"Panel D: Province-level and regional checks (positive annual PPML, quarterly c_L^(L)), original series",Province-specific linear trends,"0.794 [0.577, 1.010]",0.062,443 / 103
+"Panel D: Province-level and regional checks (positive annual PPML, quarterly c_L^(L)), original series",Province-by-year effects,"0.859 [0.618, 1.099]",0.246,380 / 94
+"Panel D: Province-level and regional checks (positive annual PPML, quarterly c_L^(L)), original series","Year effects, province-by-year sample","0.773 [0.555, 0.990]",0.041,380 / 94
+"Panel D: Province-level and regional checks (positive annual PPML, quarterly c_L^(L)), original series","Province-by-quarter effects, L=3","0.865 [0.570, 1.159]",0.364,"1,294 / 101"
+"Panel D: Province-level and regional checks (positive annual PPML, quarterly c_L^(L)), original series","Province-by-quarter effects, L=8","0.756 [0.417, 1.096]",0.157,750 / 70

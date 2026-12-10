@@ -1,0 +1,7 @@
+Measure,Sample,City-years / cities,Mean,SD,P25,Median,P75,P95
+Facilities N indicator units,Facility-observable,890 / 293,151.54,495.81,4.00,12.67,53.04,796.00
+Activity A source units/week,Facility-observable,890 / 293,"42,910","132,437",0,2,"8,528","313,683"
+Activity A source units/week,Positive activity,464 / 123,"82,305","174,436",454,"6,829","52,283","564,778"
+Intensity I units/(facility-week),Facility-observable,890 / 293,182.32,365.94,0.00,0.13,202.65,958.48
+Intensity I units/(facility-week),Positive activity,464 / 123,349.71,445.49,15.47,185.84,542.85,"1,203.74"
+Compatible weeks W weeks,Facility-observable,890 / 293,43.24,16.34,42.00,52.00,53.00,53.00

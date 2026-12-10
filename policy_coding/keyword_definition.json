@@ -1,0 +1,411 @@
+{
+  "rule_version": "keyword_rules",
+  "language": {
+    "primary": "zh-Hans",
+    "secondary": ["en"],
+    "normalization": [
+      "Unicode NFKC",
+      "preserve original source text for evidence",
+      "collapse only repeated whitespace for matching",
+      "match Chinese and English alternatives case-insensitively"
+    ]
+  },
+  "scope_and_unit": {
+    "unit_key": "clause_id",
+    "actual_unit": "one retained source clause row; a clause may receive multiple labels",
+    "denominator": "all input rows from the retained clause source; no source category, R/S, or prior mapping field is an input",
+    "projection": "policy title plus the verbatim source span identified by source_line_start/source_line_end, with explicit provenance",
+    "missing_source_policy": "do not infer unseen text; code only literal title/source-span evidence and retain text_status",
+    "nonexclusive_labels": true,
+    "not_claimed": [
+      "implementation or compliance",
+      "policy intensity",
+      "realized charging service",
+      "causal effect",
+      "absence of a policy outside the observed source span"
+    ]
+  },
+  "canonical_output_keys": {
+    "function_categories": [
+      "information_supervision",
+      "operation_maintenance",
+      "continuous_operation_payment",
+      "measurable_subsidy",
+      "unclassified_retained_attribute"
+    ],
+    "independent_attributes": [
+      "assessable",
+      "subsidy_linked",
+      "R",
+      "S"
+    ],
+    "rationale": "The five keys reproduce the aggregation source's category keys. assessable and subsidy_linked are separate booleans so that their conjunction is auditable; R/S are the broader dated responsibility paths and are not replaced by the narrow function categories."
+  },
+  "text_projection": {
+    "allowed_fields": [
+      "record_id",
+      "gid",
+      "clause_id",
+      "city_key",
+      "province",
+      "municipality_name",
+      "policy_title",
+      "document_number",
+      "original_scope_level",
+      "original_scope_city_key",
+      "scope_city_key",
+      "is_direct_municipality",
+      "later_year",
+      "publication_date",
+      "effective_date",
+      "source_id",
+      "source_id_basis",
+      "source",
+      "source_page",
+      "source_line_start",
+      "source_line_end",
+      "source_locator",
+      "locator_status"
+    ],
+    "forbidden_input_fields": [
+      "requirement_type",
+      "R",
+      "S",
+      "attribute_record_status",
+      "design_groups",
+      "primary_group",
+      "overlap_count",
+      "overlap_note",
+      "mapping_basis",
+      "mapping_confidence",
+      "actor",
+      "actor_type",
+      "implementation_subject",
+      "responsibility_object",
+      "facility_object",
+      "service_object",
+      "constraint_form",
+      "provision_form",
+      "condition_scope",
+      "eligibility_condition",
+      "subfunction",
+      "action",
+      "numeric_condition_ids",
+      "numeric_metrics",
+      "numeric_ranges",
+      "duration_roles",
+      "rule_vs_actual"
+    ],
+    "source_lookup": {
+      "file_key": "gid basename under Raw data/Raw data/*/Policy texts_local or Policy texts_central",
+      "line_numbering": "one-based inclusive",
+      "fallback_order": ["Policy texts_local", "Policy texts_central"],
+      "context_lines": 0,
+      "title_is_scope_context_only": true,
+      "title_or_heading_alone_never_labels": true
+    }
+  },
+  "section_heading_rules": {
+    "purpose": "capture heading context and section provenance without allowing a heading alone to create a label",
+    "heading_only_no_label": true,
+    "patterns": [
+      {
+        "key": "article",
+        "regex": "^\\s*第[〇零一二三四五六七八九十百千万亿0-9]+条(?:\\s|[：:、.]|$)",
+        "description": "Chinese article heading"
+      },
+      {
+        "key": "chapter_or_section",
+        "regex": "^\\s*(?:第[〇零一二三四五六七八九十百千万亿0-9]+[章节篇]|附则|附件|附表)(?:\\s|[：:、.]|$)",
+        "description": "chapter, section, appendix or schedule heading"
+      },
+      {
+        "key": "numeric_item",
+        "regex": "^\\s*(?:[0-9]{1,3}|[一二三四五六七八九十百]+)[、.．)](?:\\s|$)",
+        "description": "numbered policy item"
+      },
+      {
+        "key": "parenthetical_item",
+        "regex": "^\\s*[（(](?:[0-9]{1,3}|[一二三四五六七八九十百]+)[）)](?:\\s|$)",
+        "description": "parenthetical policy item"
+      },
+      {
+        "key": "english_heading",
+        "regex": "^\\s*(?:article|section|chapter|appendix)\\s+[0-9A-Za-z.-]+(?:\\s|:|$)",
+        "flags": "IGNORECASE",
+        "description": "English heading"
+      }
+    ],
+    "heading_cues": {
+      "information_supervision": ["信息报送", "信息平台", "监测平台", "监管平台", "数据平台", "信息互联互通", "information platform", "monitoring platform"],
+      "operation_maintenance": ["运行维护", "运营维护", "维修保养", "应急保障", "服务保障", "operation and maintenance", "service guarantee"],
+      "continuous_operation_payment": ["持续运营", "正常运行", "连续运营", "补助资金", "拨付", "continuing operation", "payment"],
+      "measurable_subsidy": ["考核", "验收", "在线率", "可用率", "补贴", "补助", "subsidy", "assessment"]
+    },
+    "rule": "heading_cues are captured as contextual cues only; a body action/condition match is required for every positive label"
+  },
+  "shared_scope": {
+    "charging_facility_regex": [
+      "充电设施",
+      "充换电设施",
+      "充电基础设施",
+      "充电桩",
+      "充电站",
+      "换电站",
+      "充电网络",
+      "充电服务",
+      "充换电场站",
+      "运营场站",
+      "运营企业",
+      "运营单位",
+      "public charging",
+      "charging station",
+      "charging infrastructure",
+      "charging service"
+    ],
+    "scope_rule": "a facility/service anchor must occur in the body span, or a body action must explicitly name a charging platform/system; policy title alone supplies context but cannot satisfy an action",
+    "non_charging_exclusions": [
+      "车辆监控",
+      "监控车辆",
+      "车辆运行",
+      "新能源汽车运行",
+      "汽车生产",
+      "整车",
+      "燃料电池",
+      "加氢",
+      "氢能",
+      "电网",
+      "配电",
+      "供电公司",
+      "接电",
+      "接网",
+      "负荷接入",
+      "输配电",
+      "manufacturing",
+      "hydrogen",
+      "vehicle monitoring",
+      "grid connection"
+    ],
+    "scope_exclusion_rule": "a non-charging exclusion blocks a label only when the matching action is confined to that object; a mixed sentence may still receive a label for an independently explicit charging-facility action"
+  },
+  "R_information_supervision": {
+    "canonical_field": "R",
+    "definition": "information/reporting or platform-monitoring responsibility connected to charging facilities, charging operation data, or a charging-service network",
+    "requires": ["charging scope anchor", "one executable information/platform/monitoring action", "no controlling exclusion"],
+    "action_regex": [
+      "(?:上传|报送|上报|填报|提交|报备|推送|采集|收集|共享|交换|传输).{0,24}(?:数据|信息|运行数据|运营数据|状态|记录|平台)",
+      "(?:数据|信息|运行数据|运营数据|状态|记录).{0,24}(?:上传|报送|上报|填报|提交|报备|推送|采集|收集|共享|交换|传输)",
+      "接入.{0,24}(?:平台|系统|网络)",
+      "纳入.{0,24}(?:平台|系统|网络|监管|监控|管理)",
+      "(?:实时|在线|动态).{0,12}(?:监控|监测|监管|查看|掌握)",
+      "(?:运行|设备|设施|充电桩|充电站|充电设施).{0,16}(?:状态|运行情况).{0,16}(?:监控|监测|采集)",
+      "信息互联互通",
+      "互联互通",
+      "建设.{0,28}(?:统一|综合|智能|运营管理|充电设施|充换电|数据|信息|监管|监测|服务)?平台",
+      "建立.{0,28}(?:统计|报告|报送|监测|监管|信息).{0,12}(?:制度|机制|系统|平台)",
+      "具备.{0,24}(?:监控|监测|监管|信息|数据).{0,12}(?:平台|系统|功能)",
+      "(?:data|information).{0,24}(?:upload|report|submit|share|transmit|collect)",
+      "(?:connect|integrate|include).{0,24}(?:platform|system|network)",
+      "(?:real[- ]time|online).{0,20}(?:monitor|monitoring|supervise)"
+    ],
+    "government_task_regex": [
+      "(?:建设|建立|搭建|负责|推进|统筹|组织).{0,28}(?:统一|综合|智能|运营管理|充电设施|充换电|监管|监测|信息|数据).{0,28}(?:平台|系统|网络)",
+      "(?:government|department|authority).{0,30}(?:build|establish|operate|monitor).{0,30}(?:charging|platform|system)"
+    ],
+    "exclusion_regex": [
+      "车辆监控",
+      "监控车辆",
+      "车辆运行技术状态",
+      "申请材料|申报材料|证明材料|材料清单|备案证明|申请报告|申报表|汇总表|明细表",
+      "(?:已|已经|完成|通过验收).{0,60}(?:接入|纳入).{0,30}(?:平台|系统)",
+      "(?:接入|纳入).{0,30}(?:平台|系统).{0,30}(?:证明|材料|凭证)",
+      "主要设备(?:为|包括)|设备清单|配置设备|设备参数",
+      "(?:力争|逐步|基本).{0,20}(?:形成|建成|完善).{0,30}(?:平台|系统|网络)",
+      "建设目标|规划目标|愿景",
+      "(?:支持|引导).{0,60}(?:研发|技术攻关|专利|系统开发|产品开发)",
+      "研发支持及车辆监控",
+      "电网|配电|供电公司|接电|接网|负荷接入|输配电",
+      "制造|生产线|加氢|氢能|燃料电池"
+    ],
+    "subfunctions": {
+      "data_reporting": ["上传", "报送", "上报", "填报", "提交", "报备", "推送", "数据共享", "数据传输", "data upload", "data reporting"],
+      "platform_connection": ["接入平台", "接入系统", "纳入平台", "纳入监管", "平台接入", "platform connection", "integrate into platform"],
+      "state_monitoring": ["实时监控", "实时监测", "动态监测", "状态监控", "运行监控", "在线监测", "state monitoring", "real-time monitoring"],
+      "information_interoperability": ["信息互联互通", "互联互通", "兼容互通", "信息共享", "interoperability", "interconnection"],
+      "data_collection_or_sharing": ["采集数据", "收集数据", "共享数据", "交换数据", "推送数据", "data collection", "data sharing"]
+    },
+    "evidence_requirement": "literal action and charging-scope captures are required; title/heading captures alone are insufficient"
+  },
+  "S_operating_service_responsibility": {
+    "canonical_field": "S",
+    "definition": "operating-service responsibility for charging facilities or public charging service; broader than the narrow operation_maintenance category because it also includes qualification, continuity, availability and public-access conditions",
+    "requires": ["charging facility/service anchor", "executable service action, service result, or qualifying condition", "not a definition, aspiration, administrative proof, vehicle/grid/manufacturing-only action"],
+    "strong_service_regex": [
+      "运行维护|运营维护|运维|维护|维修|检修|保养|养护|修复|抢修|故障(?:处理|排除|修复)|离线桩|僵尸桩",
+      "应急保障|应急能力|应急救援|应急处置|应急预案|事故处置",
+      "在线率|可用率|完好率|利用率|正常运行|正常运营|持续运行|连续运行|持续服务|连续服务",
+      "对外开放|向社会公众开放|向公众开放|提供公共充电服务|开放.*充电服务|公共服务",
+      "专职运行维护人员|运维管理力量|服务保障|服务保证|运营保障",
+      "maintenance|repair|emergency response|availability|uptime|public charging service|open to the public"
+    ],
+    "modality_regex": [
+      "应当|必须|须|应|负责|承担|具备|保证|确保|保持|不得|不予补助|取消.{0,12}资格|追缴|扣减|需|及时|定期|按时|限期|明确|建立并运行",
+      "shall|must|required|responsible|ensure|maintain|eligible|ineligible|subject to"
+    ],
+    "direct_service_regex": [
+      "对外开放|向社会公众开放|向公众开放|提供公共充电服务|专职运行维护人员|故障(?:处理|排除|修复)|应急保障|应急救援|维修|检修|保养|运维|运行维护",
+      "public charging service|open to the public|emergency response|maintenance|repair"
+    ],
+    "encouragement_regex": [
+      "鼓励|倡导|引导|支持|积极|研究|探索|试点|谋划|推动|促进|加快|逐步|力争|可以|适当|优先",
+      "encourage|support|promote|explore|pilot|gradually"
+    ],
+    "generic_only_regex": [
+      "服务水平|服务能力|运营管理|安全管理|考核评价|管理工作|服务标准|运营补贴|运营补助",
+      "service level|service capability|operation management|service standard"
+    ],
+    "exclusion_regex": [
+      "(?:本办法|本规定|本文件|本通知)所称|是指|即指|指在|定义为",
+      "车辆监控|监控车辆|车辆运行|新能源汽车运行|汽车生产|整车",
+      "电网|配电|供电公司|接电|接网|负荷接入|输配电",
+      "制造|生产线|生产企业|装备|产品|研发|加氢|氢能|燃料电池",
+      "申请材料|申报材料|材料清单|备案证明|证明材料|申请报告|申报表|汇总表|明细表|登记注册|注册资金|营业执照|审计报告",
+      "用途.{0,30}车辆类型|车辆类型.{0,40}运营单位|年度.{0,40}累计|新能源车?维修服务站|车辆维修服务站|汽车维修",
+      "维修保养场|维修厂|站场用地",
+      "确保.{0,24}(?:车辆|汽车|公交车|新能源汽车).{0,24}(?:正常运营|正常运行)",
+      "建设目标|规划目标|愿景|研究|探索|试点|谋划"
+    ],
+    "subfunctions": {
+      "maintenance_operations": ["运行维护", "运营维护", "运维", "维护", "检修", "保养", "养护", "maintenance", "operation and maintenance"],
+      "fault_repair_response": ["维修", "修复", "抢修", "故障处理", "故障排除", "故障修复", "离线桩", "僵尸桩", "fault repair", "repair response"],
+      "emergency_continuity": ["应急保障", "应急能力", "应急救援", "应急处置", "应急预案", "事故处置", "emergency continuity", "emergency response"],
+      "availability_or_normal_operation": ["在线率", "可用率", "完好率", "正常运行", "正常运营", "持续运行", "连续运行", "availability", "uptime", "normal operation"],
+      "public_service_access": ["对外开放", "向社会公众开放", "向公众开放", "提供公共充电服务", "开放充电服务", "public charging service", "open to the public"],
+      "service_qualification": ["具备.{0,24}(?:服务|运维|应急|运营).{0,12}(?:能力|条件)", "专职运行维护人员", "服务保障", "运营保障", "service qualification", "eligible"]
+    },
+    "negative_performance_condition_regex": [
+      "不予补助|不予拨付|取消.{0,12}(?:资格|补助|补贴)|扣减|追缴|退回|停止拨付|闲置.{0,20}(?:补助|补贴)|在线率.{0,20}(?:低于|不足)"
+    ],
+    "evidence_requirement": "literal service action/result or qualifying-condition captures are required; generic nouns and headings alone are insufficient"
+  },
+  "function_categories": {
+    "information_supervision": {
+      "label_zh": "信息与监督",
+      "label_en": "information and supervision",
+      "definition": "the clause requires, enables or conditions reporting, platform connection, data exchange, or operational monitoring of charging facilities/services",
+      "positive_if": "R is true or an equivalent information/monitoring action has a charging scope anchor",
+      "negative_if": "only a platform noun, inventory/list, past completed state, proof/administrative material, planning aspiration, vehicle-only monitoring, grid connection, manufacturing or research support",
+      "evidence_fields": ["information_supervision_evidence", "R_evidence", "R_action_captures", "charging_scope_captures"]
+    },
+    "operation_maintenance": {
+      "label_zh": "运营维护",
+      "label_en": "operation and maintenance",
+      "definition": "the narrow service-function group covering facility maintenance, fault repair, emergency response/continuity, availability/normal operation or public charging access",
+      "positive_if": "S is true and at least one narrow maintenance/service subfunction is captured",
+      "negative_if": "generic service-level wording, construction target, price/fee, subsidy mention without service condition, vehicle/grid/manufacturing-only action, definition or administrative proof",
+      "evidence_fields": ["operation_maintenance_evidence", "S_evidence", "S_subfunction_captures"]
+    },
+    "continuous_operation_payment": {
+      "label_zh": "持续运营/支付",
+      "label_en": "continuous operation and payment",
+      "definition": "a continuing-operation, duration, normal-operation, staged-payment or payment-after-operation condition attached to charging infrastructure/service",
+      "continuity_regex": [
+        "连续|持续|稳定|正常.{0,12}(?:运营|运行)|运营.{0,20}(?:不少于|满|达到|至少).{0,12}(?:年|月|日)|服务期限|不得擅自停止|不得中断|保持运营",
+        "continuous|stable|normal operation|operate for|service period|must not stop"
+      ],
+      "payment_regex": [
+        "剩余资金|余款|尾款|分期拨付|分批拨付|拨付|支付|结算|补贴|补助|奖励资金|资金支持|验收后|运营后|运行后",
+        "remaining funds|staged payment|payment|subsidy|grant|after acceptance|after operation"
+      ],
+      "positive_if": "continuity is explicit, or a payment/staged-support action is explicitly tied to acceptance, normal/continued operation or service qualification",
+      "evidence_fields": ["continuous_operation_payment_evidence", "continuity_captures", "payment_captures"]
+    },
+    "measurable_subsidy": {
+      "label_zh": "可考核/补贴关联条件",
+      "label_en": "measurable or subsidy-linked conditions",
+      "definition": "an assessable metric, acceptance/inspection/performance condition, eligibility condition, or explicit subsidy/grant/payment linkage for charging infrastructure/service",
+      "assessable_regex": [
+        "在线率|可用率|完好率|正常运行率|服务质量|考核|考评|评价|验收|检查|审计|达标|指标|标准|门槛|条件|资格|符合要求|绩效|监测结果|考核结果",
+        "availability rate|uptime|assessment|evaluation|acceptance|inspection|audit|target|standard|threshold|eligibility|performance"
+      ],
+      "subsidy_regex": [
+        "补贴|补助|奖励资金|奖补|财政资金|补助资金|资金支持|拨付|支付|结算|申请补贴|申报补助|补贴资格|补助资格|补贴标准|补助标准",
+        "subsidy|grant|financial support|funding|disbursement|payment|settlement|subsidy eligibility"
+      ],
+      "positive_if": "assessable is true or subsidy_linked is true, with a charging-scope/body condition; a bare title or heading cue is insufficient",
+      "evidence_fields": ["measurable_subsidy_evidence", "assessable_evidence", "subsidy_linked_evidence"]
+    },
+    "unclassified_retained_attribute": {
+      "label_zh": "未分类保留要求",
+      "label_en": "unclassified retained attributes",
+      "definition": "a retained clause with no positive text-only evidence for the four substantive function categories",
+      "positive_if": "all four substantive function category booleans are false",
+      "negative_if": "any substantive function category is true",
+      "evidence_fields": ["unclassified_reason"]
+    }
+  },
+  "independent_attributes": {
+    "assessable": {
+      "definition": "the text names an observable metric, threshold, standard, inspection, acceptance, assessment, eligibility or performance condition",
+      "requires": "literal assessable capture in the source span; do not infer measurability from any generic obligation"
+    },
+    "subsidy_linked": {
+      "definition": "the text explicitly links charging infrastructure/service eligibility, operation, acceptance or payment to subsidy, grant, fiscal support, disbursement or settlement",
+      "requires": "literal subsidy/payment capture and charging condition; a generic budget or policy-support mention is not enough"
+    },
+    "R": {
+      "definition": "broad information/supervision responsibility from the V8/V9 rulebook",
+      "scope": "information reporting, data sharing/collection, platform connection/interoperability, or state/operation monitoring tied to charging facilities/services",
+      "exclusions": "past state, proof/materials, inventory, aspiration, vehicle-only monitoring, physical grid connection, manufacturing, hydrogen or research-only support"
+    },
+    "S": {
+      "definition": "broad operating-service responsibility from the V8/V9 rulebook",
+      "scope": "maintenance, repair/fault response, emergency/continuity, availability/normal operation, public access/service, or explicit service qualification",
+      "broader_than": "operation_maintenance",
+      "exclusions": "definition-only text, generic management/service-level nouns, construction target, price/fee, vehicle/grid/manufacturing-only action, administrative proof, pure encouragement"
+    }
+  },
+  "derived_fields": {
+    "actor_type": {
+      "allowed": ["operator", "government", "grid_utility", "owner_or_host", "mixed", "unspecified"],
+      "regexes": {
+        "government": "政府|市政府|县政府|区政府|市级|县级|区级|主管部门|管理部门|发展改革|财政|交通|住建|商务|能源局|authority|government|department",
+        "grid_utility": "供电公司|电网|电力公司|供电局|grid|utility",
+        "operator": "运营企业|运营单位|充电运营商|建设运营|经营企业|平台运营|operator|service provider",
+        "owner_or_host": "产权单位|业主单位|场地方|停车场|物业|owner|host"
+      },
+      "rule": "classify from explicit actor text in the source span; if more than one actor class is explicit return mixed; title-only actor cues are not enough"
+    },
+    "provision_form": {
+      "allowed": ["mandatory_requirement", "eligibility_condition", "negative_performance_condition", "government_task", "specified_responsibility", "unspecified"],
+      "priority": ["negative_performance_condition", "eligibility_condition", "government_task", "specified_responsibility", "mandatory_requirement", "unspecified"],
+      "regexes": {
+        "negative_performance_condition": "不予补助|不予拨付|取消.{0,12}(?:资格|补助|补贴)|扣减|追缴|退回|停止拨付",
+        "eligibility_condition": "申请|申报|资格|条件|符合.{0,12}要求|具备.{0,20}(?:能力|条件)|享受.{0,12}(?:补贴|补助)|eligible|eligibility",
+        "government_task": "(?:政府|主管部门|管理部门|市政府|县政府).{0,24}(?:建设|建立|负责|推进|统筹|组织).{0,36}(?:平台|系统|监测|监管|信息|数据)|(?:建设|建立|负责|推进|统筹|组织).{0,20}(?:统一|综合|智能).{0,20}(?:平台|系统)",
+        "specified_responsibility": "负责|承担|履行|落实|保证|确保|应当|必须|须|shall|must|responsible",
+        "mandatory_requirement": "应当|必须|须|不得|禁止|shall|must|prohibited"
+      }
+    },
+    "condition_scope": {
+      "allowed": ["conditional", "general", "unspecified"],
+      "conditional_regex": "如果|如|当|在.{0,12}(?:条件|情况下)|符合|具备|资格|申请|申报|补贴|补助|验收后|考核|达标|if|when|eligible|subsidy|after acceptance",
+      "rule": "conditional if an explicit condition or payment/eligibility gate occurs; otherwise general when an explicit normative action occurs"
+    },
+    "rule_vs_actual": {
+      "allowed": ["normative_rule", "actual_descriptive", "mixed", "unspecified"],
+      "normative_regex": "应当|必须|须|负责|承担|需|不得|保证|确保|具备|申请|符合|shall|must|required|responsible|eligible",
+      "actual_regex": "已|已经|完成|现有|目前|据了解|数据显示|installed|completed|currently|already",
+      "rule": "normative and actual captures may coexist; do not turn actual state into a new responsibility"
+    }
+  },
+  "deterministic_tie_breaks": [
+    "Apply exclusion gates before positive labels where an exclusion covers the same action span.",
+    "A title or section heading can identify context but cannot provide the sole positive evidence.",
+    "A sentence containing both an excluded object and an independent charging-facility action may retain the independent charging label; do not transfer vehicle/grid actions to charging facilities.",
+    "Labels are non-exclusive; do not select one winning category.",
+    "If evidence is absent or source text is missing, return false/unspecified and record the missing-text status rather than guessing.",
+    "Use exact literal source captures for evidence; normalize only the matching copy, never the evidence copy."
+  ],
+  "schema_version": "policy_coding_schema"
+}

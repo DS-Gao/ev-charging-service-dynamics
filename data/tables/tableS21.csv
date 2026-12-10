@@ -1,0 +1,8 @@
+Section,Group,Cities,Elasticity [95% CI],p (β_g=1),Upper limit <1
+"City tier: Wald 0.910 (df 1), p=0.340, Holm p=1.00, contrast central minus other -0.225 [-0.693, 0.243]",Central,27,"0.657 [0.290, 1.024]",0.067,No
+"City tier: Wald 0.910 (df 1), p=0.340, Holm p=1.00, contrast central minus other -0.225 [-0.693, 0.243]",Other,77,"0.882 [0.642, 1.123]",0.335,No
+"Region: Wald 0.482 (df 1), p=0.488, Holm p=1.00, contrast north minus south -0.229 [-0.883, 0.425]",North,31,"0.561 [-0.031, 1.153]",0.144,No
+"Region: Wald 0.482 (df 1), p=0.488, Holm p=1.00, contrast north minus south -0.229 [-0.883, 0.425]",South,73,"0.790 [0.571, 1.009]",0.060,No
+"Population tercile: Wald 0.881 (df 2), p=0.644, Holm p=1.00, contrast high minus low -0.067 [-0.496, 0.362]",Low,35,"0.711 [0.539, 0.884]",0.001,Yes
+"Population tercile: Wald 0.881 (df 2), p=0.644, Holm p=1.00, contrast high minus low -0.067 [-0.496, 0.362]",Middle,34,"0.884 [0.492, 1.277]",0.561,No
+"Population tercile: Wald 0.881 (df 2), p=0.644, Holm p=1.00, contrast high minus low -0.067 [-0.496, 0.362]",High,35,"0.644 [0.283, 1.006]",0.054,No

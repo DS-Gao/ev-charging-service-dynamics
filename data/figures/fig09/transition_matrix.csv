@@ -1,0 +1,12 @@
+﻿late_category,early_category,n,n_cities
+Contraction,Faster,7,52
+Contraction,Other,5,52
+Contraction,Slower,3,52
+Faster,Contraction,1,52
+Faster,Faster,10,52
+Faster,Other,4,52
+Other,Other,1,52
+Other,Slower,1,52
+Slower,Contraction,2,52
+Slower,Faster,10,52
+Slower,Slower,8,52

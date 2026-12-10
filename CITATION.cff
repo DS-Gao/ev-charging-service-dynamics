@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite these research materials when reusing the code or tabulated results."
+title: "Electric vehicle charging service dynamics: research materials"
+type: software
+authors:
+  - family-names: Gao
+    given-names: Dongsheng
+version: 2.0.0
+repository-code: "https://github.com/DS-Gao/ev-charging-service-dynamics"
+url: "https://github.com/DS-Gao/ev-charging-service-dynamics/releases/tag/v2.0.0"
+license:
+  - MIT
+  - CC-BY-4.0
+abstract: "City panels, analysis code and the data behind figures and tables on facility expansion and recorded charging activity in one operator network in China, 2016–2023."
